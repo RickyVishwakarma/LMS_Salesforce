@@ -1,0 +1,144 @@
+<template>
+    <lightning-card title="👔 Manager — Team Leave Requests" icon-name="standard:groups">
+        <div class="slds-p-around_medium">
+
+            <!-- Stats Bar -->
+            <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                <div class="slds-col">
+                    <div class="stat-box stat-pending">
+                        <p class="stat-number">{pendingCount}</p>
+                        <p class="stat-label">Pending</p>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="stat-box stat-approved">
+                        <p class="stat-number">{approvedCount}</p>
+                        <p class="stat-label">Approved</p>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="stat-box stat-rejected">
+                        <p class="stat-number">{rejectedCount}</p>
+                        <p class="stat-label">Rejected</p>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <div class="stat-box stat-total">
+                        <p class="stat-number">{totalCount}</p>
+                        <p class="stat-label">Total</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <lightning-tabset active-tab-value={activeTab} onselect={handleTabChange}>
+                <lightning-tab label="All Requests"   value="All"></lightning-tab>
+                <lightning-tab label="⏳ Pending"     value="Pending"></lightning-tab>
+                <lightning-tab label="✅ Approved"    value="Approved"></lightning-tab>
+                <lightning-tab label="❌ Rejected"    value="Rejected"></lightning-tab>
+                <lightning-tab label="🚫 Cancelled"   value="Cancelled"></lightning-tab>
+            </lightning-tabset>
+
+            <!-- Refresh Button -->
+            <div class="slds-m-top_small slds-m-bottom_small">
+                <lightning-button
+                    variant="neutral"
+                    label="🔄 Refresh"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <!-- Data Table -->
+            <template if:true={hasRecords}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={filteredRequests}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:true={isEmpty}>
+                <div class="slds-text-align_center slds-p-around_large">
+                    <p class="slds-text-heading_small slds-text-color_weak">
+                        No {activeTab} requests found.
+                    </p>
+                </div>
+            </template>
+
+            <!-- Approval / Reject Modal -->
+            <template if:true={showModal}>
+                <section class="slds-modal slds-fade-in-open" role="dialog">
+                    <div class="slds-modal__container">
+
+                        <header class="slds-modal__header">
+                            <button
+                                class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                                onclick={closeModal}>
+                                <lightning-icon
+                                    icon-name="utility:close"
+                                    alternative-text="Close"
+                                    size="small">
+                                </lightning-icon>
+                            </button>
+                            <h2 class="slds-modal__title">Review Leave Request</h2>
+                        </header>
+
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <dl class="slds-dl_horizontal">
+                                <dt class="slds-dl__term">Employee</dt>
+                                <dd class="slds-dl__detail">{selectedRecord.EmployeeName}</dd>
+
+                                <dt class="slds-dl__term">Leave Type</dt>
+                                <dd class="slds-dl__detail">{selectedRecord.Leave_Type__c}</dd>
+
+                                <dt class="slds-dl__term">Start Date</dt>
+                                <dd class="slds-dl__detail">{selectedRecord.Start_Date__c}</dd>
+
+                                <dt class="slds-dl__term">End Date</dt>
+                                <dd class="slds-dl__detail">{selectedRecord.End_Date__c}</dd>
+
+                                <dt class="slds-dl__term">Total Days</dt>
+                                <dd class="slds-dl__detail">{selectedRecord.Total_Days__c}</dd>
+
+                                <dt class="slds-dl__term">Reason</dt>
+                                <dd class="slds-dl__detail">{selectedRecord.Reason__c}</dd>
+                            </dl>
+
+                            <div class="slds-m-top_medium">
+                                <lightning-textarea
+                                    label="Manager Comments"
+                                    value={managerComments}
+                                    placeholder="Add your comments here (optional)..."
+                                    onchange={handleComments}>
+                                </lightning-textarea>
+                            </div>
+                        </div>
+
+                        <footer class="slds-modal__footer">
+                            <lightning-button
+                                label="Cancel"
+                                onclick={closeModal}>
+                            </lightning-button>
+                            <lightning-button
+                                variant="destructive"
+                                label="❌ Reject"
+                                onclick={handleReject}
+                                disabled={isProcessing}>
+                            </lightning-button>
+                            <lightning-button
+                                variant="success"
+                                label="✅ Approve"
+                                onclick={handleApprove}
+                                disabled={isProcessing}>
+                            </lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

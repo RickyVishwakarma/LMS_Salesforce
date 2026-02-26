@@ -1,0 +1,12 @@
+.stat-box {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+}
+.stat-pending  { background-color: #f4a100; }
+.stat-approved { background-color: #2e844a; }
+.stat-rejected { background-color: #c23934; }
+.stat-total    { background-color: #0070d2; }
+.stat-number   { font-size: 2rem; font-weight: bold; margin: 0; }
+.stat-label    { font-size: 0.85rem; margin: 0; opacity: 0.9; }

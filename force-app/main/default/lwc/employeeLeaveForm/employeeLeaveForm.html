@@ -1,0 +1,100 @@
+<template>
+    <lightning-card title="🗓️ Apply for Leave" icon-name="standard:leave_request">
+        <div class="slds-p-around_medium">
+
+            <!-- Leave Balance Cards -->
+            <template if:true={balances.data}>
+                <h3 class="slds-text-heading_small slds-m-bottom_small">
+                    Your Leave Balance
+                </h3>
+                <div class="slds-grid slds-gutters slds-wrap slds-m-bottom_large">
+                    <template for:each={balances.data} for:item="bal">
+                        <div key={bal.Id} class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small">
+                            <div class="slds-box slds-box_x-small slds-text-align_center balance-card">
+                                <p class="slds-text-title slds-m-bottom_xx-small">{bal.Leave_Type__c}</p>
+                                <p class="slds-text-heading_large balance-number">{bal.Remaining_Balance__c}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">
+                                    of {bal.Total_Allocated__c} days
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Leave Form -->
+            <div class="slds-box slds-box_small">
+                <h3 class="slds-text-heading_small slds-m-bottom_medium">New Leave Request</h3>
+
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-combobox
+                            label="Leave Type"
+                            value={leaveType}
+                            placeholder="Select Leave Type"
+                            options={leaveTypeOptions}
+                            onchange={handleLeaveType}
+                            required>
+                        </lightning-combobox>
+                    </div>
+                </div>
+
+                <div class="slds-grid slds-gutters slds-m-top_small">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            type="date"
+                            label="Start Date"
+                            value={startDate}
+                            min={todayDate}
+                            onchange={handleStartDate}
+                            required>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input
+                            type="date"
+                            label="End Date"
+                            value={endDate}
+                            min={startDate}
+                            onchange={handleEndDate}
+                            required>
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <div class="slds-m-top_small">
+                    <lightning-textarea
+                        label="Reason for Leave"
+                        value={reason}
+                        placeholder="Please provide reason for leave..."
+                        max-length="500"
+                        onchange={handleReason}
+                        required>
+                    </lightning-textarea>
+                </div>
+
+                <template if:true={errorMessage}>
+                    <div class="slds-m-top_small">
+                        <p class="slds-text-color_error">⚠️ {errorMessage}</p>
+                    </div>
+                </template>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        variant="brand"
+                        label={submitLabel}
+                        onclick={handleSubmit}
+                        disabled={isSubmitting}>
+                    </lightning-button>
+                    <lightning-button
+                        class="slds-m-left_small"
+                        variant="neutral"
+                        label="Reset"
+                        onclick={handleReset}>
+                    </lightning-button>
+                </div>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

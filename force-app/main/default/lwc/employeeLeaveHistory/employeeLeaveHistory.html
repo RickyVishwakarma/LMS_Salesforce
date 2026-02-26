@@ -1,0 +1,74 @@
+<template>
+    <lightning-card title="📋 My Leave History" icon-name="standard:work_order">
+        <div class="slds-p-around_medium">
+
+            <!-- Refresh Button -->
+            <div class="slds-m-bottom_small">
+                <lightning-button
+                    variant="neutral"
+                    label="🔄 Refresh"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <!-- Data Table -->
+            <template if:true={hasRecords}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={leaveRequests}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column
+                    resize-column-disabled>
+                </lightning-datatable>
+            </template>
+
+            <!-- Empty State -->
+            <template if:true={isEmpty}>
+                <div class="slds-illustration slds-illustration_small slds-p-around_large slds-text-align_center">
+                    <p class="slds-text-heading_medium">No leave requests found.</p>
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        Submit your first leave request above!
+                    </p>
+                </div>
+            </template>
+
+            <!-- Cancel Modal -->
+            <template if:true={showCancelModal}>
+                <section class="slds-modal slds-fade-in-open" role="dialog">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h2 class="slds-modal__title">Cancel Leave Request</h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <p>Are you sure you want to cancel this leave request?</p>
+                            <p class="slds-m-top_small">
+                                <strong>Leave Type:</strong> {selectedRecord.Leave_Type__c}<br/>
+                                <strong>Dates:</strong> {selectedRecord.Start_Date__c}
+                                        to {selectedRecord.End_Date__c}
+                            </p>
+                        </div>
+                        <footer class="slds-modal__footer">
+                            <lightning-button
+                                label="Go Back"
+                                onclick={closeCancelModal}>
+                            </lightning-button>
+                            <lightning-button
+                                variant="destructive"
+                                label="Yes, Cancel Request"
+                                onclick={confirmCancel}>
+                            </lightning-button>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

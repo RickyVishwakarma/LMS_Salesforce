@@ -1,0 +1,11 @@
+.balance-card {
+    border-radius: 8px;
+    border-left: 4px solid #1589ee;
+    background: #f4f6f9;
+}
+
+.balance-number {
+    color: #2e844a;
+    font-size: 2rem;
+    font-weight: bold;
+}
