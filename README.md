@@ -163,7 +163,7 @@ Salesforce Extension Pack
 Salesforce CLI
 
 Step 1 — Clone the Repository
-bashgit clone https://github.com/yourusername/leave-management-system.git
+bashgit clone https://github.com/AniketMishra8/LMS_Salesforce.git
 cd leave-management-system
 Step 2 — Authorize Your Org
 bashsfdx org:login:web --set-default
